@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Geoffrey Noppe — CV</title>
+  <meta name="description" content="CV en ligne — Geoffrey Noppe. Expériences, compétences, réalisations et coordonnées." />
+  <meta property="og:title" content="Geoffrey Noppe — CV" />
+  <meta property="og:description" content="CV en ligne — Geoffrey Noppe. Expériences, compétences, réalisations et coordonnées." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="photo-geoffrey.jpg" />
+  <meta name="theme-color" content="#0a7c80" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f8faf9;          /* fond doux */
+      --card:#ffffff;
+      --ink:#1a1a1a;
+      --muted:#555;
+      --accent:#0a7c80;       /* bleu canard */
+      --accent-2:#c0c0c0;     /* chrome */
+      --accent-3:#a8bba5;     /* vert sauge */
+      --accent-4:#c7522a;     /* orange tomette */
+      --ring:rgba(10,124,128,.25);
+      --shadow: 0 10px 30px rgba(10,124,128,.08), 0 6px 16px rgba(0,0,0,.04);
+      --radius: 20px;
+      --radius-lg: 28px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--ink); background:radial-gradient(1200px 600px at 100% -10%, #e8f4f4 0, #f8faf9 35%, #fff 70%), var(--bg);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      line-height:1.6;
+    }
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* Layout */
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 20px 60px}
+    header.hero{position:relative; border-radius:var(--radius-lg); padding:28px; background:linear-gradient(135deg, #eaf3f3 0, #fff 60%); box-shadow:var(--shadow); overflow:hidden;}
+    .sparkle{position:absolute; inset:auto -40px -40px auto; width:220px; height:220px; background: radial-gradient(80px 80px at 70% 40%, var(--accent-3) 0, transparent 60%), conic-gradient(from 210deg, var(--accent-2), #fff 30%, var(--accent-3)); border-radius:50%; opacity:.6; filter:blur(8px);}    
+    .hero-inner{display:grid; grid-template-columns:120px 1fr; gap:18px; align-items:center}
+    .pfp{width:120px; height:120px; border-radius:28px; object-fit:cover; border:3px solid #fff; box-shadow:var(--shadow)}
+    .title{display:flex; flex-direction:column; gap:6px}
+    .title h1{margin:0; font-family:Poppins; font-weight:700; letter-spacing:.2px; font-size:clamp(26px, 3.8vw, 42px); color:var(--accent)}
+    .subtitle{color:var(--muted); font-weight:500}
+    .badges{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px}
+    .badge{padding:8px 12px; border-radius:999px; background:#fff; border:1px solid var(--accent-3); box-shadow:0 6px 16px rgba(10,124,128,.06); font-weight:600; font-size:13px; color:var(--accent-4)}
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .btn{display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:12px 16px; font-weight:600; border:2px solid transparent; cursor:pointer; transition:.2s transform ease, .2s box-shadow ease}
+    .btn.primary{background:var(--accent); color:#fff; box-shadow:0 8px 20px rgba(10,124,128,.25)}
+    .btn.secondary{background:#fff; border-color:var(--accent-3); color:var(--accent)}
+    .btn:hover{transform:translateY(-1px)}
+
+    /* Sections */
+    section{margin-top:26px}
+    .section-card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px}
+    .section-title{display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px dashed var(--accent-3); padding-bottom:10px; margin-bottom:16px}
+    .section-title h2{font-family:Poppins; font-size:22px; margin:0; color:var(--accent-4)}
+
+    /* Grids */
+    .grid{display:grid; gap:16px}
+    .grid.cols-2{grid-template-columns:1fr 1fr}
+    .grid.cols-3{grid-template-columns:repeat(3, 1fr)}
+    @media (max-width:900px){ .grid.cols-2, .grid.cols-3{grid-template-columns:1fr} .hero-inner{grid-template-columns:90px 1fr} .pfp{width:90px; height:90px}}
+
+    /* Experience */
+    .xp{display:grid; grid-template-columns:120px 1fr; gap:16px; padding:14px; border:1px solid var(--accent-3); border-radius:16px; background:#fff}
+    .xp time{font-weight:700; color:var(--accent)}
+    .xp h3{margin:2px 0 4px; font-size:18px; color:var(--accent-4)}
+    .xp .where{color:var(--muted); font-weight:600}
+    .xp ul{margin:8px 0 0 18px}
+
+    /* Skills */
+    .chips{display:flex; gap:10px; flex-wrap:wrap}
+    .chip{border-radius:999px; padding:8px 12px; border:1px solid var(--accent-3); background:linear-gradient(#fff, #f3f7f5); font-weight:600; color:var(--accent)}
+
+    /* Project cards */
+    .card{border:1px solid var(--accent-3); border-radius:16px; padding:16px; background:#fff}
+    .card h3{margin:0 0 6px; color:var(--accent)}
+    .card p{margin:0}
+
+    /* Contact */
+    .contact{display:flex; gap:12px; flex-wrap:wrap}
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:10px 12px; border-radius:999px; background:#fff; border:1px solid var(--accent-3); color:var(--accent)}
+
+    /* Footer */
+    footer{margin:28px 0 0; text-align:center; color:var(--muted); font-size:14px}
+
+    @media print{
+      .btn, .cta, .sparkle{display:none !important}
+      body{background:#fff}
+      header.hero{box-shadow:none; border:1px solid #eee}
+      .section-card{box-shadow:none; border:1px solid #eee}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Geoffrey Noppe",
+    "jobTitle": "Dév. Web & Mobile (en formation)",
+    "email": "mailto:geoffreydoue@gmail.com",
+    "telephone": "+33 6 80 91 72 34",
+    "url": "https://www.kukeohana.com",
+    "address": {"@type":"PostalAddress","addressLocality":"Dammarie-sur-Loing","postalCode":"45230","addressCountry":"FR"}
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero" role="banner">
+      <div class="sparkle" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <img class="pfp" src="photo-geoffrey.jpg" alt="Portrait de Geoffrey Noppe" />
+        <div class="title">
+          <h1>Geoffrey Noppe</h1>
+          <div class="subtitle">Dév. Web & Mobile (en formation) · Dammarie-sur-Loing (45)</div>
+          <div class="badges">
+            <span class="badge">#Disponible</span>
+            <span class="badge">#Motivé</span>
+          </div>
+          <div class="cta">
+            <a class="btn primary" href="mailto:geoffreydoue@gmail.com">Me contacter</a>
+            <a class="btn secondary" href="#projets">Voir mes projets</a>
+            <a class="btn secondary" href="#cv" onclick="window.print()">Imprimer / PDF</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="cv" role="main">
+      <!-- À PROPOS -->
+      <section aria-labelledby="apropos-title">
+        <div class="section-card">
+          <div class="section-title">
+            <h2 id="apropos-title">À propos</h2>
+          </div>
+          <p>
+            Polyvalent et curieux, j’ai construit un parcours riche allant de la cuisine (chef et second) au commerce et à l’administratif,
+            avec un vrai sens du service et de l’organisation. Aujourd’hui, je me professionnalise en <strong>développement Web & Mobile</strong>
+            tout en capitalisant sur mes atouts : rigueur, adaptabilité et esprit d’équipe. Je m’intègre rapidement et je livre un travail soigné.
+          </p>
+        </div>
+      </section>
+
+      <!-- COMPÉTENCES & OUTILS -->
+      <section aria-labelledby="skills-title">
+        <div class="section-card">
+          <div class="section-title">
+            <h2 id="skills-title">Compétences & Outils</h2>
+          </div>
+          <div class="chips">
+            <span class="chip">Cuisine — Chef & Second</span>
+            <span class="chip">Commerce & Caisse</span>
+            <span class="chip">Comptabilité (bases)</span>
+            <span class="chip">Secrétariat</span>
+            <span class="chip">Conception graphique</span>
+            <span class="chip">Illustration</span>
+            <span class="chip">Organisation d'événement</span>
+            <span class="chip">Relation client</span>
+            <span class="chip">HTML · CSS · Git (débutant)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPÉRIENCES -->
+      <section aria-labelledby="xp-title">
+        <div class="section-card">
+          <div class="section-title">
+            <h2 id="xp-title">Expériences</h2>
+          </div>
+          <div class="grid">
+            <article class="xp">
+              <time>2022–2025</time>
+              <div>
+                <h3>Chef de cuisine</h3>
+                <div class="where">La Bussière</div>
+                <ul>
+                  <li>Gestion de la production, hygiène (HACCP), organisation de service.</li>
+                  <li>Encadrement, coordination des approvisionnements et des stocks.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="xp">
+              <time>2016–2021</time>
+              <div>
+                <h3>Cuisinier / Second de cuisine</h3>
+                <div class="where">Montargis · Gien · Briare · Metz</div>
+                <ul>
+                  <li>Préparation chaud/froid, mise en place, service.</li>
+                  <li>Polyvalence et respect des normes qualité.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="xp">
+              <time>2015</time>
+              <div>
+                <h3>Manager / Stagiaire — Quick</h3>
+                <div class="where">Amilly (45200)</div>
+                <ul>
+                  <li>Tenue de caisse, réassort, coordination de l’équipe cuisine.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="xp">
+              <time>2015</time>
+              <div>
+                <h3>Animateur d’espace socio-culturel</h3>
+                <div class="where">La Maison de la Suède — Cepoy (45120)</div>
+                <ul>
+                  <li>Animation, accueil, organisation d’activités.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="xp">
+              <time>2014</time>
+              <div>
+                <h3>Aide scolaire & aide à la personne</h3>
+                <div class="where">Montargis (45200)</div>
+                <ul>
+                  <li>Accompagnement à domicile, garde d’enfants.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="xp">
+              <time>2013–2014</time>
+              <div>
+                <h3>Employé — Animal Focus</h3>
+                <div class="where">Nice · Toulouse · Cavaillon · Romans</div>
+                <ul>
+                  <li>Caisse, stand confiserie, préparation salons événementiels.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="xp">
+              <time>2013</time>
+              <div>
+                <h3>Employé libre service (solderie)</h3>
+                <div class="where">Périgueux (24000)</div>
+                <ul>
+                  <li>Mise en rayon, caisse, réassort.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="xp">
+              <time>2012</time>
+              <div>
+                <h3>Employé — Connexion</h3>
+                <div class="where">Amilly (45200)</div>
+                <ul>
+                  <li>Lettrage/pointage comptes, inventaire, vente rayon audio.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="xp">
+              <time>2012</time>
+              <div>
+                <h3>Stage — Heppner</h3>
+                <div class="where">Gonesse (95500)</div>
+                <ul>
+                  <li>Pré-comptabilisation, immatriculation de factures.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="xp">
+              <time>2010–2011</time>
+              <div>
+                <h3>Employé libre service (solderie)</h3>
+                <div class="where">La Roche-sur-Yon (85000)</div>
+                <ul>
+                  <li>Mise en rayon, caisse, réassort.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="xp">
+              <time>2010</time>
+              <div>
+                <h3>Stage — Service technique (Mairie)</h3>
+                <div class="where">Domont (95330)</div>
+                <ul>
+                  <li>Archivage, classement, courriers.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="xp">
+              <time>2010</time>
+              <div>
+                <h3>Stage — Centre de tri (La Poste)</h3>
+                <div class="where">Domont (95330)</div>
+                <ul>
+                  <li>Classement, découverte métier de facteur, accueil.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="xp">
+              <time>2009</time>
+              <div>
+                <h3>Employé libre service (solderie)</h3>
+                <div class="where">Blois (41000)</div>
+                <ul>
+                  <li>Mise en rayon, caisse, réassort.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJETS -->
+      <section id="projets" aria-labelledby="projects-title">
+        <div class="section-card">
+          <div class="section-title">
+            <h2 id="projects-title">Projets</h2>
+          </div>
+          <div class="grid cols-3">
+            <article class="card">
+              <h3>Site vitrine local</h3>
+              <p>Mini site statique déployé sur GitHub Pages. Focus accessibilité et structure sémantique.</p>
+              <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Pages</span></div>
+            </article>
+            <article class="card">
+              <h3>Scripts atelier</h3>
+              <p>Checklists & scripts pour standardiser le diagnostic et réduire le temps d’intervention.</p>
+              <div class="chips"><span class="chip">Process</span><span class="chip">Qualité</span></div>
+            </article>
+            <article class="card">
+              <h3>Grille de devis</h3>
+              <p>Modèle réutilisable avec tarifs clairs et suivi des réparations.</p>
+              <div class="chips"><span class="chip">Sheets</span><span class="chip">SAV</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMATIONS -->
+      <section aria-labelledby="edu-title">
+        <div class="section-card">
+          <div class="section-title">
+            <h2 id="edu-title">Formations & Certifications</h2>
+          </div>
+          <ul>
+            <li>2025–2026 — Formation Développement Web & Mobile</li>
+            <li>2022–2023 — CAP Cuisine</li>
+            <li>2022 — Formation nutrition</li>
+            <li>2021 — Formation création de restaurant</li>
+            <li>2018–2021 — Formation HACCP</li>
+            <li>2019 — Auto-entrepreneur (cuisinier prestataire)</li>
+            <li>2016 — CAP Cuisine</li>
+            <li>2013 — Baccalauréat Professionnel Comptabilité</li>
+            <li>2012 — BEP Métiers et Services Administratifs (MSA)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section aria-labelledby="contact-title">
+        <div class="section-card">
+          <div class="section-title">
+            <h2 id="contact-title">Contact</h2>
+          </div>
+          <div class="contact">
+            <a class="pill" href="mailto:geoffreydoue@gmail.com">📧 geoffreydoue@gmail.com</a>
+            <a class="pill" href="tel:+33680917234">📞 +33 6 80 91 72 34</a>
+            <a class="pill" href="https://www.kukeohana.com" target="_blank" rel="noopener">🌐 kukeohana.com</a>
+            <a class="pill" href="https://maps.google.com/?q=Dammarie-sur-Loing+45230" target="_blank" rel="noopener">📍 Dammarie-sur-Loing (45230)</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="y"></span> Geoffrey Noppe — CV en ligne.
+    </footer>
+  </div>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
